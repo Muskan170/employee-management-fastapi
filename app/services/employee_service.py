@@ -5,7 +5,6 @@ from app.repositories.employee_repository import find_all, insert, update, delet
 def get_all_employees():
     return find_all()
 
-
 def create_employee(emp: EmployeeCreate):
     employee_data = emp.model_dump()
     return insert(employee_data)

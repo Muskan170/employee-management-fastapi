@@ -13,3 +13,7 @@ client = MongoClient(MONGO_URL) # creates a MongoDB client that manages communic
 db = client[DATABASE_NAME] # selects the database we created in Compass.
 
 employee_collection = db["Employees"] # gives us access to the employee collection.
+
+user_collection = db["users"]
+
+user_collection.create_index("email", unique=True) # A unique index additionally ensures that no two documents can have the same indexed value.
