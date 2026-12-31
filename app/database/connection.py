@@ -16,4 +16,6 @@ employee_collection = db["Employees"] # gives us access to the employee collecti
 
 user_collection = db["users"]
 
+refresh_token_collection = db["refresh_tokens"]
+
 user_collection.create_index("email", unique=True) # A unique index additionally ensures that no two documents can have the same indexed value.

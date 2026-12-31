@@ -4,6 +4,7 @@ from app.auth.jwt_handler import create_access_token
 from app.models.user_models import UserCreate, UserLogin
 from app.repositories import user_repository
 from app.auth.password import hash_password, verify_password
+from app.services.refresh_token_service import create_refresh_token
 
 
 def register_user(user: UserCreate):
@@ -66,7 +67,12 @@ def login_user(user: UserLogin):
         "role": existing_user["role"]
     })
 
+    # Generate refresh token
+    refresh_token = create_refresh_token(str(existing_user["_id"]))
+
     return {
         "access_token": access_token,
+        "refresh_token": refresh_token,
         "token_type": "bearer"
     }
+
