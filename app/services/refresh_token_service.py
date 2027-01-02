@@ -82,3 +82,11 @@ def refresh_access_token(refresh_token: str):
         "refresh_token": new_refresh_token,
         "token_type": "bearer"
     }
+
+def logout(refresh_token: str):
+
+    # Hash the incoming refresh token
+    token_hash = hash_refresh_token(refresh_token)
+
+    # Revoke the refresh token in MongoDB
+    return refresh_token_repository.revoke(token_hash)
